@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гаражный Буст</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="prologue.css?v=1" />
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene__bg"></div>
+    <div class="scene__light"></div>
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
+    <div class="scene__dust" id="dust"></div>
+  </div>
+
+  <main class="menu-layout">
+    <header class="brand">
+      <div class="brand__eyebrow">
+        <span class="brand__line"></span>
+        <span>УЛИЧНЫЙ ТЮНИНГ И СКОРОСТЬ</span>
+      </div>
+      <h1 class="brand__title">
+        ГАРАЖНЫЙ<br />
+        <span>БУСТ</span>
+      </h1>
+    </header>
+
+    <nav class="menu" aria-label="Главное меню">
+      <button class="menu__btn menu__btn--primary" data-action="play" autofocus>
+        <span class="menu__btn-index">01</span>
+        <span class="menu__btn-label">ИГРАТЬ</span>
+        <span class="menu__btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="menu__btn" data-action="settings">
+        <span class="menu__btn-index">02</span>
+        <span class="menu__btn-label">НАСТРОЙКИ</span>
+        <span class="menu__btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="menu__btn" data-action="about">
+        <span class="menu__btn-index">03</span>
+        <span class="menu__btn-label">ОБ ИГРЕ</span>
+        <span class="menu__btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="menu__btn menu__btn--muted" data-action="exit">
+        <span class="menu__btn-index">04</span>
+        <span class="menu__btn-label">ВЫХОД</span>
+        <span class="menu__btn-arrow" aria-hidden="true">×</span>
+      </button>
+    </nav>
+
+    <footer class="statusbar">
+      <div class="statusbar__item">
+        <span class="statusbar__dot"></span>
+        <span>СБОРКА v0.1.0</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Модальное окно: Настройки -->
+  <div class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <section class="modal__panel">
+      <header class="modal__header">
+        <div>
+          <p class="modal__kicker">КОНФИГУРАЦИЯ</p>
+          <h2 class="modal__title" id="settings-title">НАСТРОЙКИ</h2>
+        </div>
+        <button class="modal__close" data-close aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="setting-group">
+          <div class="setting-row">
+            <label for="opt-music">Громкость музыки</label>
+            <div class="range-wrap">
+              <input type="range" id="opt-music" min="0" max="100" value="65" />
+              <span class="range-val" id="val-music">65%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label for="opt-sfx">Звуковые эффекты</label>
+            <div class="range-wrap">
+              <input type="range" id="opt-sfx" min="0" max="100" value="80" />
+              <span class="range-val" id="val-sfx">80%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row">
+            <label for="opt-graphics">Качество графики</label>
+            <select id="opt-graphics">
+              <option value="low">Низкое</option>
+              <option value="medium">Среднее</option>
+              <option value="high" selected>Высокое</option>
+              <option value="ultra">Ультра</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="opt-screen">Режим экрана</label>
+            <select id="opt-screen">
+              <option value="fullscreen" selected>Полный экран</option>
+              <option value="borderless">Окно без рамки</option>
+              <option value="windowed">Оконный</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="opt-controls">Управление</label>
+            <select id="opt-controls">
+              <option value="wasd" selected>W A S D</option>
+              <option value="arrows">Стрелки</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row">
+            <label for="opt-sound-ui">Звуки меню</label>
+            <label class="toggle">
+              <input type="checkbox" id="opt-sound-ui" checked />
+              <span class="toggle__track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <label for="opt-motion">Атмосферная пыль и движение</label>
+            <label class="toggle">
+              <input type="checkbox" id="opt-motion" checked />
+              <span class="toggle__track"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn-secondary" id="btn-reset-settings">СБРОСИТЬ</button>
+        <button class="btn-primary" id="btn-save-settings">СОХРАНИТЬ</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Модальное окно: Об игре -->
+  <div class="modal" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <section class="modal__panel">
+      <header class="modal__header">
+        <div>
+          <p class="modal__kicker">ИНФОРМАЦИЯ</p>
+          <h2 class="modal__title" id="about-title">ОБ ИГРЕ</h2>
+        </div>
+        <button class="modal__close" data-close aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="modal__body">
+        <p class="modal__text">
+          <strong>«Гаражный Буст»</strong> — реалистичный проект про ночной гараж, доводку автомобиля и уличные заезды.
+        </p>
+        <p class="modal__text">
+          Сейчас готова первая версия интерфейса: главное меню, настройки с сохранением и обзор гаража.
+        </p>
+        <div class="info-list">
+          <div><span>Версия</span><strong>0.1.0 (Menu Preview)</strong></div>
+          <div><span>Стиль</span><strong>Индустриальный реализм</strong></div>
+          <div><span>Управление</span><strong>Мышь и клавиатура</strong></div>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn-primary" data-close>ПОНЯТНО</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Модальное окно: Выход -->
+  <div class="modal" id="modal-exit" role="dialog" aria-modal="true" aria-labelledby="exit-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <section class="modal__panel modal__panel--narrow">
+      <header class="modal__header">
+        <div>
+          <p class="modal__kicker">ПОДТВЕРЖДЕНИЕ</p>
+          <h2 class="modal__title" id="exit-title">ВЫЙТИ ИЗ ИГРЫ?</h2>
+        </div>
+        <button class="modal__close" data-close aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="modal__body">
+        <p class="modal__text">
+          Несохранённые изменения будут потеряны. Уверены, что хотите закрыть «Гаражный Буст»?
+        </p>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn-secondary" data-close>ОТМЕНА</button>
+        <button class="btn-danger" id="btn-confirm-exit">ВЫЙТИ</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Уведомление (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="prologue.js?v=4"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
